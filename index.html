@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Verification · GSA 2026</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #f4f7fb; padding: 20px; color: #0f172a;
+    }
+    .card {
+      background: #fff; max-width: 460px; width: 100%; border-radius: 20px;
+      padding: 36px 28px; text-align: center; box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .badge-ring {
+      width: 78px; height: 78px; margin: 0 auto 18px; border-radius: 50%;
+      background: #dcfce7; display: flex; align-items: center; justify-content: center;
+    }
+    .badge-ring svg { width: 42px; height: 42px; color: #16a34a; }
+    .eyebrow {
+      font-size: 13px; font-weight: 600; color: #15803d; margin-bottom: 6px; letter-spacing: 0.2px;
+    }
+    h1 { font-size: 28px; margin: 0 0 10px; color: #0f172a; letter-spacing: -0.4px; }
+    .subtitle { font-size: 14px; color: #475569; line-height: 1.5; margin: 0 0 24px; }
+    .details {
+      background: #f8fafc; border-radius: 14px; padding: 16px 18px; text-align: left;
+      border: 1px solid #e2e8f0;
+    }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px;
+    }
+    .row:last-child { border-bottom: none; }
+    .label { color: #64748b; }
+    .val { font-weight: 600; color: #0f172a; text-align: right; }
+    .footer { margin-top: 20px; font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge-ring">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow">Official Credential Verification · GSA 2026</div>
+    <h1>Verified Authentic</h1>
+    <p class="subtitle">
+      This credential is an officially issued certificate from the<br/>
+      <strong>Google Student Ambassador Program 2026</strong>.
+    </p>
+
+    <div class="details">
+      <div class="row">
+        <span class="label">Participant</span>
+        <span class="val" id="pName">Verified Participant</span>
+      </div>
+      <div class="row">
+        <span class="label">Event</span>
+        <span class="val">My 2027: Make It Happen Night</span>
+      </div>
+      <div class="row">
+        <span class="label">Issued Date</span>
+        <span class="val" id="pDate">9 December 2026</span>
+      </div>
+      <div class="row">
+        <span class="label">GSA Ambassador</span>
+        <span class="val">Mohini Agrawal</span>
+      </div>
+      <div class="row">
+        <span class="label">Ambassador GID</span>
+        <span class="val" id="pGid">2902</span>
+      </div>
+    </div>
+
+    <div class="footer">Verified via GLA University GSA Chapter · 2026</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    const gid = params.get('gid');
+    const date = params.get('date');
+    if (name) document.getElementById('pName').textContent = decodeURIComponent(name);
+    if (gid) document.getElementById('pGid').textContent = decodeURIComponent(gid);
+    if (date) document.getElementById('pDate').textContent = decodeURIComponent(date);
+  </script>
+</body>
+</html>
